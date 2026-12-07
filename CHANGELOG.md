@@ -4,6 +4,22 @@ All notable changes to AudioPilote.
 Format based on [Keep a Changelog](https://keepachangelog.com/),
 versioning follows [SemVer](https://semver.org/).
 
+## [0.4.0] - 2026-12-07
+
+### Changed
+
+- Native Liquid Glass on macOS 26 and later. The binary recorded macOS 13 as its SDK version, which kept the app in compatibility mode with the old look. It now records the real SDK, so the popover, slider, toggle and menus use the system Liquid Glass.
+- macOS 27: the Input/Output switcher uses the new tabs style (VoiceOver announces it as tabs).
+- No material layered on top of the popover's glass anymore: the volume and settings blocks use a plain system fill, with corners concentric to the popover. Unchanged before macOS 26.
+- The default-device highlight is now a capsule, concentric with the device circle.
+- Building now requires Xcode 27 (the Command Line Tools alone can no longer build the app with the macOS 27 SDK).
+
+### Fixed
+
+- No more separator lines between devices.
+- No focus ring on the help button when the popover opens.
+- VoiceOver labels on every icon-only button.
+
 ## [0.3.1] - 2026-06-16
 
 ### Changed

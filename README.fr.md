@@ -7,7 +7,7 @@ périphériques audio (entrée et sortie) et bascule automatiquement vers le
 périphérique disponible le plus prioritaire.
 
 Tu classes tes périphériques par glisser-déposer. AudioPilote force le premier
-disponible de la liste comme périphérique par défaut, et redescend tout seul au
+disponible de la liste comme périphérique par défaut et redescend tout seul au
 suivant quand l'actif se déconnecte.
 
 ## Fonctionnalités
@@ -37,8 +37,8 @@ Ensuite :
 
 1. Décompresse `AudioPilote.zip` (double-clic).
 2. Glisse `AudioPilote.app` dans ton dossier `Applications`.
-3. **Premier lancement** : clic droit sur `AudioPilote.app` puis `Ouvrir`, et
-   confirme (l'app n'est pas notarisée par Apple, c'est normal). macOS ne le
+3. **Premier lancement** : clic droit sur `AudioPilote.app` puis `Ouvrir`.
+   Confirme (l'app n'est pas notarisée par Apple, c'est normal). macOS ne le
    redemandera plus.
 
 L'icône apparaît dans la barre de menus (en haut à droite). Pas d'icône dans le
@@ -46,8 +46,9 @@ Dock, c'est voulu.
 
 ## Compiler depuis la source
 
-Besoin uniquement des Command Line Tools d'Apple (`xcode-select --install`),
-pas de Xcode complet.
+Il faut Xcode 27 ou plus récent. Avec le SDK macOS 27, les Command Line Tools
+seuls ne compilent plus l'app (il leur manque le plugin de macros de SwiftUI).
+`build.sh` utilise `/Applications/Xcode.app` automatiquement.
 
 ```sh
 git clone https://github.com/HugoThiphaine/audiopilote.git

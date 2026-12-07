@@ -19,6 +19,7 @@ struct DeviceListView: View {
                               onMoveToTop: { state.moveToTop(row) },
                               onIgnore: { state.ignore(row) })
                     .listRowInsets(EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6))
+                    .listRowSeparator(.hidden)
             }
             .onMove { indices, newOffset in
                 state.reorder(mode: mode, from: indices, to: newOffset)

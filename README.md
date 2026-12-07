@@ -43,8 +43,9 @@ The icon appears in the menu bar (top right). No Dock icon, by design.
 
 ## Build from source
 
-You only need Apple's Command Line Tools (`xcode-select --install`), not the
-full Xcode.
+You need Xcode 27 or later. With the macOS 27 SDK, the Command Line Tools alone
+can no longer build the app (they lack SwiftUI's macro plugin). `build.sh` uses
+`/Applications/Xcode.app` automatically.
 
 ```sh
 git clone https://github.com/HugoThiphaine/audiopilote.git

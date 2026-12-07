@@ -39,6 +39,7 @@ struct RootView: View {
             .buttonStyle(.plain)
             .foregroundColor(.secondary)
             .help(L("help.contact"))
+            .accessibilityLabel(L("help.contact"))
             Button {
                 NSApp.terminate(nil)
             } label: {
@@ -47,6 +48,7 @@ struct RootView: View {
             .buttonStyle(.plain)
             .foregroundColor(.secondary)
             .help(L("quit"))
+            .accessibilityLabel(L("quit"))
         }
         .padding(.horizontal, 14)
         .padding(.top, 12)
@@ -58,7 +60,7 @@ struct RootView: View {
             Label(L("tab.input"), systemImage: "mic").tag(AudioMode.input)
             Label(L("tab.output"), systemImage: "speaker.wave.2").tag(AudioMode.output)
         }
-        .pickerStyle(.segmented)
+        .modifier(ModePickerStyle())
         .labelsHidden()
         .padding(.horizontal, 14)
         .padding(.bottom, 10)
@@ -75,11 +77,7 @@ struct RootView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(.white.opacity(0.08), lineWidth: 1)
-        )
+        .modifier(SectionBackground())
         .padding(.horizontal, 12)
         .padding(.top, 2)
         .padding(.bottom, 8)
@@ -106,6 +104,7 @@ struct RootView: View {
                         .buttonStyle(.plain)
                         .foregroundColor(.secondary)
                         .help(L("row.restore"))
+                        .accessibilityLabel(L("row.restore"))
                     }
                     .padding(.vertical, 2)
                 }
@@ -154,11 +153,7 @@ struct RootView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(.white.opacity(0.08), lineWidth: 1)
-        )
+        .modifier(SectionBackground())
         .padding(.horizontal, 12)
         .padding(.bottom, 12)
     }
@@ -188,6 +183,41 @@ struct RootView: View {
         case .off: return .orange
         case .fallback: return .blue
         case .forceTop: return .green
+        }
+    }
+}
+
+/// Sélecteur Entrée/Sortie : c'est une navigation entre deux vues, pas un choix
+/// de valeur. macOS 27 a un style dédié (onglets segmentés, annoncés comme
+/// onglets par VoiceOver) ; avant, le segmenté classique.
+private struct ModePickerStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(macOS 27.0, *) {
+            content.pickerStyle(.tabs)
+        } else {
+            content.pickerStyle(.segmented)
+        }
+    }
+}
+
+/// Fond des blocs (volume, réglages). Depuis macOS 26 le popover est lui-même
+/// en Liquid Glass : pas de matériau par-dessus (verre sur verre) mais un
+/// remplissage système discret, aux coins concentriques à ceux du popover.
+/// Avant macOS 26 : le matériau fin d'origine.
+private struct SectionBackground: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(macOS 26.0, *) {
+            content.background {
+                ConcentricRectangle(corners: .concentric(minimum: .fixed(12)), isUniform: true)
+                    .fill(.fill.quaternary)
+            }
+        } else {
+            content
+                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(.white.opacity(0.08), lineWidth: 1)
+                )
         }
     }
 }

@@ -24,6 +24,8 @@ struct DeviceRowView: View {
                 Button(action: onActivate) { pastille }
                     .buttonStyle(.plain)
                     .help(L("row.setdefault"))
+                    .accessibilityLabel(row.name)
+                    .accessibilityHint(L("row.setdefault"))
             } else {
                 pastille
             }
@@ -50,6 +52,7 @@ struct DeviceRowView: View {
                 }
                 .buttonStyle(.plain)
                 .help(isMetered ? L("meter.stop") : L("meter.start"))
+                .accessibilityLabel(isMetered ? L("meter.stop") : L("meter.start"))
                 .opacity((isHovering || isMetered) ? 1 : 0)
                 .allowsHitTesting(isHovering || isMetered)
                 .animation(.easeInOut(duration: 0.12), value: isHovering)
@@ -62,6 +65,7 @@ struct DeviceRowView: View {
             }
             .buttonStyle(.plain)
             .help(L("row.movetotop"))
+            .accessibilityLabel(L("row.movetotop"))
             .opacity(isHovering ? 1 : 0)
             .allowsHitTesting(isHovering)
             .animation(.easeInOut(duration: 0.12), value: isHovering)
@@ -74,15 +78,19 @@ struct DeviceRowView: View {
                 }
                 .buttonStyle(.plain)
                 .help(L("row.ignore"))
+                .accessibilityLabel(L("row.ignore"))
                 .opacity(isHovering ? 1 : 0)
                 .allowsHitTesting(isHovering)
                 .animation(.easeInOut(duration: 0.12), value: isHovering)
             }
         }
+        // Marge de 5 pt autour de la pastille (26 pt) : la capsule de surlignage
+        // (36 pt de haut, rayon 18 = 13 + 5) lui est concentrique.
         .padding(.vertical, 5)
-        .padding(.horizontal, 8)
+        .padding(.leading, 5)
+        .padding(.trailing, 10)
         .background(
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
+            Capsule(style: .continuous)
                 .fill(row.isDefault ? Color.accentColor.opacity(0.14) : Color.clear)
         )
         .opacity(row.isOnline ? 1 : 0.45)

@@ -70,6 +70,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 extension AppDelegate: NSPopoverDelegate {
     func popoverDidShow(_ notification: Notification) {
+        // Sans ça, le premier bouton (« ? ») reçoit le focus clavier et affiche
+        // son anneau à chaque ouverture. Tab reste disponible pour naviguer.
+        popover.contentViewController?.view.window?.makeFirstResponder(nil)
         state.setPopoverVisible(true)
     }
 
